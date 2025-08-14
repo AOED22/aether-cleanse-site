@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aether Clanse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
+
+  <style>
+    * { 
+      margin: 0;
+      padding: 0; 
+      box-sizing: border-box; 
+      background-color: #0e0e1d;
+    }
+
+    body {
+      font-family: "Roboto", sans-serif;
+      color: white;
+      background: linear-gradient(to bottom, #0d0d0d, #1a1a2e);
+      overflow: hidden;
+    }
+
+    #login-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      z-index: 9999;
+    }
+
+    .login-box {
+     
+      padding: 30px; border-radius: 15px;
+      text-align: center; backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-box h2 { 
+      font-family: 'Orbitron', sans-serif; 
+      color: #ffffff; 
+      margin-bottom: 20px; }
+
+    .login-box input {
+      display: block; width: 250px;
+      margin: 10px auto; padding: 10px;
+      border-radius: 8px; border: none; font-size: 1em;
+    }
+
+    .login-box button {
+      padding: 10px 30px; font-size: 1em;
+      background-color: #f2b705; color: #000;
+      border: none; border-radius: 8px;
+      cursor: pointer; font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover { background-color: #ffd84d; }
+
+    .ship {
+      width: 60px; height: 60px;
+      background: url("EcoFúria1302.png") no-repeat center/contain;
+      position: absolute; bottom: 50px; left: 50%;
+      transform: translateX(-50%); opacity: 0;
+    }
+
+    .ship.launch { animation: flyUp 3s ease-out forwards; }
+
+    @keyframes flyUp {
+      0% { bottom: 50px; opacity: 1; }
+      50% { bottom: 50%; opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-box">
+    <h2>Aether Clanse</h2>
+    <input type="text" id="username" placeholder="Usuário" autocomplete="username" />
+    <input type="password" id="password" placeholder="Senha" autocomplete="current-password" />
+    <button onclick="handleLogin()">Entrar / Cadastrar</button>
+    <div id="login-message"></div>
+  </div>
+  <div class="ship" id="ship"></div>
+</div>
+
+<script>
+function showMessage(text, type) {
+  const msg = document.getElementById('login-message');
+  msg.textContent = text;
+  msg.className = type;
+}
+
+function handleLogin() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  if (!user || !pass) { showMessage('Preencha usuário e senha.', 'error'); return; }
+
+  const savedPass = localStorage.getItem('user_' + user);
+  if (savedPass === null) {
+    localStorage.setItem('user_' + user, pass);
+    showMessage('Usuário criado! Entrando...', 'successo');
+    launchShip();
+  } else if (savedPass === pass) {
+    showMessage('Login bem-sucedido! Bem-vindo, ' + user + '.', 'successo');
+    launchShip();
+  } else {
+    showMessage('Senha incorreta.', 'error');
+  }
+}
+
+function launchShip() {
+  const ship = document.getElementById('ship');
+  const loginScreen = document.getElementById('login-screen');
+
+  ship.style.opacity = '1';
+  ship.classList.add('launch');
+
+  setTimeout(() => {
+    loginScreen.style.display = 'none';
+    window.location.href = "inicio.html"; 
+  }, 3000); 
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+</script>
+
+</body>
+</html>

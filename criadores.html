@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Criadores - Aether Cleanse</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url('cenario.png');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      min-height: 100vh;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .container {
+      background-color: rgba(0, 0, 0, 0.75);
+      max-width: 900px;
+      width: 100%;
+      margin: auto;
+      border-radius: 15px;
+      padding: 20px 30px 40px;
+      box-shadow: 0 0 40px rgba(0, 255, 213, 0.4);
+      user-select: none;
+    }
+
+    h1 {
+      color: yellow;
+      margin-bottom: 30px;
+      font-size: 2.8rem;
+    }
+
+    .criadores-blocos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .criador-bloco {
+      width: 220px;
+      background-color: #000;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      cursor: default;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      height: 360px;
+    }
+
+    .criador-bloco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .criador-info {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 15px;
+    }
+
+    .criador-bloco:hover .criador-info {
+      opacity: 1;
+    }
+
+    .criador-info h3 {
+      font-size: 1.3rem;
+      color: yellow;
+      margin-bottom: 8px;
+    }
+
+    .criador-info p {
+      font-size: 0.95rem;
+      margin: 0;
+      padding: 0 5px;
+    }
+
+    .criador-bloco:hover {
+      transform: scale(1.05);
+    }
+
+ 
+    .depoimentos {
+      margin-bottom: 40px;
+      text-align: left;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #ccefff;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 25px 30px;
+      box-shadow: 0 0 20px #00ffd5cc;
+    }
+
+    .depoimento {
+      margin-bottom: 20px;
+    }
+
+    .depoimento strong {
+      color: #00ffd5;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+
+    .grupo-foto-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .grupo-thumb {
+      max-width: 320px;
+      width: 100%;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0,255,213,0.7);
+      transition: transform 0.3s ease;
+    }
+
+    .grupo-thumb:hover {
+      transform: scale(1.05);
+    }
+
+   
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 0 40px #00ffd5cc;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      background-color: rgba(0,0,0,0.7);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      line-height: 32px;
+      text-align: center;
+    }
+
+    a {
+      color: #00ffff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: cyan;
+    }
+
+    @media (max-width: 768px) {
+      .criadores-blocos {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .criador-bloco {
+        width: 90%;
+        height: auto;
+      }
+
+      .grupo-thumb {
+        max-width: 90vw;
+      }
+
+      .depoimentos {
+        font-size: 1rem;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Criadores</h1>
+
+    <div class="criadores-blocos">
+ 
+      <div class="criador-bloco">
+        <img src="peverari.jpeg" alt="Cauã Pevarari" />
+        <div class="criador-info">
+          <h3>Cauã Pevarari</h3>
+          <p>Programador Principal</p>
+          <p>Responsável pela maior parte da arquitetura do jogo, sistemas e combates.</p>
+        </div>
+      </div>
+
+      <div class="criador-bloco">
+        <img src="Pedro.png" alt="Pedro" />
+        <div class="criador-info">
+          <h3>Pedro</h3>
+          <p>Programador Geral</p>
+          <p>Auxilia em todas as frentes de código e fez o menu todo do jogo.</p>
+        </div>
+      </div>
+
+      <div class="criador-bloco">
+        <img src="IMG_8299 (1).JPG" alt="Arthur" />
+        <div class="criador-info">
+          <h3>Arthur</h3>
+          <p>Game Designer</p>
+          <p>Idealizador do jogo todo, além de ser autista.</p>
+        </div>
+      </div>
+ 
+      <div class="criador-bloco">
+        <img src="IMG_8298.JPG" alt="João" />
+        <div class="criador-info">
+          <h3>João</h3>
+          <p>Artista</p>
+          <p>Responsável pela maior parte visuais, sprites e ambientação do jogo.</p>
+        </div>
+      </div>
+
+      <div class="criador-bloco">
+        <img src="IMG-20250711-WA0016.jpg" alt="Gabriel" />
+        <div class="criador-info">
+          <h3>Gabriel</h3>
+          <p>Criador do Site</p>
+          <p>Fez o site.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="depoimentos">
+      <div class="depoimento">
+        <strong>Cauã Pevarari</strong>
+        <p>"Uma experiência de aprendizado e lidar com prazo, (e atrasos dentro do grupo), mas foi bem legal, serei seu astro."</p>
+      </div>
+      <div class="depoimento">
+        <strong>Pedro</strong>
+        <p>"O trabalho na minha opinião foi meio estranho, definitivamente foi uma experiência nova e que espero fazer mais coisas assim até o fim do colégio, se eu fosse definir em uma palavra: maneiro, meu pequeno guaraná."</p>
+      </div>
+      <div class="depoimento">
+        <strong>Arthur</strong>
+        <p>"bom."</p>
+      </div>
+      <div class="depoimento">
+        <strong>João</strong>
+        <p>"Foi uma esperiencia muito desafiadorae diferente, mas aprendi diversas coisa relacionadas a pixel art no caminho."</p>
+      </div>
+      <div class="depoimento">
+        <strong>Gabriel</strong>
+        <p>"Bom na medida do possivel, foi uma experiencia interessante por trabalha com pessoas que não trabalharia, brilho."</p>
+      </div>
+    </section>
+
+
+    <div class="grupo-foto-section">
+      <img src="grupo.jpg" alt="Foto do Grupo Aether Clanse" class="grupo-thumb" id="grupo-thumb" />
+    </div>
+
+    <a href="inicio.html">⬅ Voltar ao Site</a>
+  </div>
+
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="modal-close" class="modal-close">&times;</span>
+      <img src="grupo.jpg" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modal-close');
+    const grupoThumb = document.getElementById('grupo-thumb');
+
+    grupoThumb.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ranking - Aether Cleanse</title>
+  
+  <style>
+    body {
+      background-image: url('cenario.png');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .ranking-container {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+      border-radius: 15px;
+      transition: 0.3s ease;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      background-color: #00ffff;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: cyan;
+    }
+
+    ol {
+      text-align: left;
+      padding-left: 40px;
+    }
+
+    ol li {
+      margin: 5px 0;
+      font-family: "Kode Mono", monospace;
+    }
+
+    h1 {
+      color: yellow;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #00ffff;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ranking-container">
+    <h1>Ranking dos Jogadores</h1>
+    
+    <form id="form-ranking">
+      <input type="text" id="nome" placeholder="Nome do jogador" required>
+      <input type="number" id="pontos" placeholder="Pontos" required>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <ol id="ranking-list"></ol>
+
+    <a href="inicio.html">⬅ Voltar ao Site</a>
+  </div>
+  
+  <script>
+    const lista = document.getElementById("ranking-list");
+    const form = document.getElementById("form-ranking");
+
+   
+    let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
+
+    function atualizarRanking() {
+ 
+      ranking.sort((a, b) => b.pontos - a.pontos);
+
+
+      lista.innerHTML = "";
+
+
+      ranking.forEach((jogador, index) => {
+        const li = document.createElement("li");
+        li.textContent = `${index + 1}. ${jogador.nome} - ${jogador.pontos} pontos`;
+        lista.appendChild(li);
+      });
+
+
+      localStorage.setItem("ranking", JSON.stringify(ranking));
+    }
+
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const pontos = parseInt(document.getElementById("pontos").value);
+
+      if (nome && !isNaN(pontos)) {
+        ranking.push({ nome, pontos });
+        atualizarRanking();
+        form.reset();
+      }
+    });
+
+
+    atualizarRanking();
+  </script>
+</body>
+</html>
